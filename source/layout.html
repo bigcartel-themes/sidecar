@@ -127,7 +127,7 @@
             </ul>
           </section>
 
-          {% if categories.active.size > 0 %}
+          {% if categories.active.size > 0 or pages.subscribe_page %}
           <section class="sidebar-categories">
             <ul class="sidebar-links">
               {% for category in categories.active %}
@@ -137,6 +137,11 @@
                   </a>
                 </li>
               {% endfor %}
+              {% if pages.subscribe_page %}
+                <li>
+                  <a href="{{ pages.subscribe_page.url }}">{{ t['navigation.subscribe'] }}</a>
+                </li>
+              {% endif %}
             </ul>
           </section>
           {% endif %}
@@ -159,8 +164,6 @@
 
           {% assign show_sidebar_pages = false %}
           {% if pages.required_pages.size > 0 %}
-            {% assign show_sidebar_pages = true %}
-          {% elsif pages.subscribe_page %}
             {% assign show_sidebar_pages = true %}
           {% elsif store.website != blank %}
             {% assign show_sidebar_pages = true %}
@@ -188,11 +191,6 @@
                     <a href="{{ custom_page.url }}">{{ custom_page.name }}</a>
                   </li>
                 {% endfor %}
-              {% endif %}
-              {% if pages.subscribe_page %}
-                <li>
-                  <a href="{{ pages.subscribe_page.url }}">{{ t['navigation.subscribe'] }}</a>
-                </li>
               {% endif %}
               {% if theme.nav_page_display == 'all' or theme.nav_page_display == 'contact_only' %}
                 <li>
